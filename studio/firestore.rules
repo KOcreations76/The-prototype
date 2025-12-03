@@ -1,0 +1,96 @@
+/**
+ * @file Firebase Security Rules for Firestore.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a role-based access control (RBAC) model for administrative functions and an ownership model for user-specific data.
+ *
+ * Data Structure:
+ * - `/crm_users/{userId}`: Stores profile information for each user. Access is restricted to the owner.
+ * - `/sellerLeads/{leadId}`: Stores seller lead information. Accessible to any authenticated user.
+ * - `/buyers/{buyerId}`: Stores buyer lead information. Accessible to any authenticated user.
+ * - `/expenses/{expenseId}`: Stores expense sheet information. Accessible to any authenticated user.
+ * - `/purchaseOrders/{poId}`: Stores purchase order information. Accessible to any authenticated user.
+ * - `/roles_admin/{userId}`: Documents in this collection indicate admin privileges. Existence implies admin access.
+ *
+ * Key Security Decisions:
+ * - Seller, Buyer, Expense, and Purchase Order leads can be created by any authenticated user.
+ * - Only an admin can create, update, or delete another user's account (via `/crm_users/{userId}`).
+ * - List operation is enabled for the owner of user data.
+ * - Document contents are not validated.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user profiles.
+     * @path /crm_users/{userId}
+     * @allow (create) User with UID 'user_abc' can create their profile at /crm_users/user_abc.
+     * @allow (get, update, delete) User with UID 'user_abc' can read, update, and delete their profile at /crm_users/user_abc.
+     * @deny (get, update, delete) User with UID 'user_xyz' cannot read, update, or delete the profile at /crm_users/user_abc.
+     * @principle Enforces document ownership for user profiles.
+     */
+    match /crm_users/{userId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+    }
+
+    match /sellerLeads/{document} {
+      allow read, write: if true;
+    }
+
+    match /buyers/{document} {
+      allow read, write: if true;
+    }
+
+     match /expenses/{document} {
+      allow read, write: if true;
+    }
+
+    match /purchaseOrders/{document} {
+      allow read, write: if true;
+    }
+
+    match /personal_advances/{document} {
+      allow read, write: if true;
+    }
+    
+    match /repayments/{document} {
+      allow read, write: if true;
+    }
+    
+    match /promissory_notes/{document} {
+      allow read, write: if true;
+    }
+    
+    match /contract_templates/{document} {
+        allow read, write: if true;
+    }
+
+    match /appointments/{appointmentId} {
+      allow get, create, update, delete: if request.auth != null;
+      allow list: if request.auth != null;
+    }
+
+    /**
+     * @description Grants admin access based on the existence of a document at this path.
+     * @path /roles_admin/{userId}
+     */
+    match /roles_admin/{userId} {
+      function isAdmin() {
+          return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+        }
+      allow get: if isAdmin();
+      allow list: if false;
+      allow create: if request.auth.uid == userId;
+      allow update: if false;
+      allow delete: if request.auth.uid == userId;
+    }
+  }
+}

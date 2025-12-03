@@ -1,0 +1,715 @@
+{
+  "entities": {
+    "CrmUser": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CrmUser",
+      "type": "object",
+      "description": "Represents a user within the CRM system, storing profile and role information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CRM user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the user within the CRM (e.g., admin, crm_user)."
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Indicates whether the user account has been approved."
+        },
+        "suspended": {
+          "type": "boolean",
+          "description": "Indicates whether the user account is suspended."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "role",
+        "approved",
+        "suspended"
+      ]
+    },
+    "sellerLead": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SellerLead",
+      "type": "object",
+      "description": "Represents a seller lead for a mobile home.",
+      "properties": {
+        "sellerFullName": {
+          "type": "string"
+        },
+        "sellerPhone": {
+          "type": "string"
+        },
+        "sellerEmail": {
+          "type": "string",
+          "format": "email"
+        },
+        "address": {
+          "type": "string"
+        },
+        "parkName": {
+          "type": "string"
+        },
+        "howDidYouFindUs": {
+          "type": "string"
+        },
+        "reasonForSelling": {
+          "type": "string"
+        },
+        "vacateDate": {
+          "type": "string"
+        },
+        "timeframe": {
+          "type": "string",
+          "enum": [
+            "7 Days",
+            "30 days",
+            "60 days+"
+          ]
+        },
+        "taxesOwing": {
+          "type": "string"
+        },
+        "rentalAgreementStatus": {
+          "type": "string"
+        },
+        "spaceRentOwing": {
+          "type": "string"
+        },
+        "liens": {
+          "type": "string",
+          "enum": [
+            "Yes",
+            "No"
+          ]
+        },
+        "lienAmount": {
+          "type": "number"
+        },
+        "unitSize": {
+          "type": "string",
+          "enum": [
+            "Singlewide",
+            "Doublewide",
+            "Other"
+          ]
+        },
+        "vin": {
+          "type": "string"
+        },
+        "dimensions": {
+          "type": "string"
+        },
+        "year": {
+          "type": "number"
+        },
+        "make": {
+          "type": "string"
+        },
+        "bedrooms": {
+          "type": "number"
+        },
+        "baths": {
+          "type": "number"
+        },
+        "siding": {
+          "type": "string"
+        },
+        "roof": {
+          "type": "string"
+        },
+        "centralAir": {
+          "type": "boolean"
+        },
+        "windowAir": {
+          "type": "boolean"
+        },
+        "swampCooler": {
+          "type": "boolean"
+        },
+        "ceilingFans": {
+          "type": "boolean"
+        },
+        "appliancesIncluded": {
+          "type": "string"
+        },
+        "gasOrElectric": {
+          "type": "string",
+          "enum": [
+            "Gas",
+            "Electric"
+          ]
+        },
+        "groundSet": {
+          "type": "boolean"
+        },
+        "wallType": {
+          "type": "string"
+        },
+        "counterDefects": {
+          "type": "string"
+        },
+        "addOnRoom": {
+          "type": "boolean"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "askingPrice": {
+          "type": "number"
+        },
+        "amountNeeded": {
+          "type": "number"
+        },
+        "offerAppointment": {
+          "type": "string"
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "boolean"
+              },
+              "units": {
+                "type": "number"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "photoUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "documentUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "contractStatus": {
+          "type": "string",
+          "enum": [
+            "Pending",
+            "Approved",
+            "Draft",
+            "Ready",
+            "Sent",
+            "Completed"
+          ]
+        },
+        "contractText": {
+          "type": "string"
+        },
+        "docusignEnvelopeId": {
+          "type": "string"
+        },
+        "buyerId": {
+          "type": "string",
+          "description": "The ID of the associated buyer lead."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "contacted",
+            "assessment-scheduled",
+            "offer-made",
+            "accepted",
+            "rejected",
+            "closed",
+            "deal dead"
+          ],
+          "description": "Current status of the seller lead."
+        },
+        "settledSalesAmount": {
+            "type": "number",
+            "description": "The final amount the property was sold for."
+        },
+        "pdfUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "approved": {
+          "type": "boolean"
+        },
+        "approvedBy": {
+          "type": "string"
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Buyer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Buyer",
+      "type": "object",
+      "description": "Represents a potential buyer lead.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the buyer."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the buyer."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the buyer."
+        },
+        "location": {
+          "type": "string",
+          "description": "Desired location or park."
+        },
+        "homeType": {
+          "type": "string",
+          "enum": [
+            "singlewide",
+            "doublewide",
+            "any"
+          ],
+          "description": "Type of home the buyer is interested in."
+        },
+        "priceRange": {
+          "type": "string",
+          "description": "Buyer's budget or price range."
+        },
+        "windZone": {
+          "type": "string",
+          "enum": [
+            "I",
+            "II",
+            "III"
+          ],
+          "description": "Required wind zone for the home."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "contacted",
+            "pre-approved",
+            "touring",
+            "offer-made",
+            "under-contract",
+            "closed",
+            "inactive"
+          ],
+          "description": "Current status of the buyer lead."
+        },
+        "contactNotes": {
+          "type": "string",
+          "description": "Notes from conversations with the buyer."
+        },
+        "source": {
+          "type": "string",
+          "description": "How the buyer lead was acquired."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "location",
+        "homeType",
+        "priceRange",
+        "windZone",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Expense": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Expense",
+      "type": "object",
+      "description": "Represents a single business or personal expense record.",
+      "properties": {
+        "category": { "type": "string", "description": "Main expense category (e.g., 'transportation')." },
+        "subType": { "type": "string", "description": "Specific expense type (e.g., 'fuel')." },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "dealId": { "type": "string", "description": "Associated deal/lead ID." },
+        "userId": { "type": "string", "description": "ID of the user who logged the expense." },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "reimbursed"] },
+        "receiptUrl": { "type": "string", "format": "uri" },
+        "vendor": { "type": "string", "description": "Name of the vendor or provider." },
+        "paymentMethod": { "type": "string", "enum": ["credit_card", "cash", "check", "bank_transfer"] },
+        "referenceNumber": { "type": "string", "description": "Transaction or check number." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "subType", "amount", "description", "date", "userId", "status"]
+    },
+    "PersonalAdvance": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PersonalAdvance",
+      "type": "object",
+      "description": "Tracks personal funds advanced for a deal.",
+      "properties": {
+        "userId": { "type": "string" },
+        "dealId": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "amountRepaid": { "type": "number" },
+        "remainingBalance": { "type": "number" },
+        "advanceDate": { "type": "string", "format": "date-time" },
+        "expectedRepaymentDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "repaid", "overdue"] },
+        "expenses": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of expense IDs covered by this advance."
+        }
+      },
+      "required": ["userId", "dealId", "totalAmount", "status"]
+    },
+    "Repayment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Repayment",
+      "type": "object",
+      "description": "Records a repayment made against a personal advance.",
+      "properties": {
+        "advanceId": { "type": "string" },
+        "amount": { "type": "number" },
+        "repaymentDate": { "type": "string", "format": "date-time" },
+        "method": { "type": "string", "enum": ["cash", "transfer", "check"] },
+        "notes": { "type": "string" },
+        "processedBy": { "type": "string", "description": "Admin who recorded the repayment." }
+      },
+      "required": ["advanceId", "amount", "repaymentDate", "method", "processedBy"]
+    },
+    "PromissoryNote": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PromissoryNote",
+      "type": "object",
+      "description": "Represents a digital promissory note for a personal advance.",
+      "properties": {
+        "advanceId": { "type": "string" },
+        "dealId": { "type": "string" },
+        "borrowerName": { "type": "string" },
+        "borrowerEmail": { "type": "string", "format": "email" },
+        "amount": { "type": "number" },
+        "terms": {
+          "type": "object",
+          "properties": {
+            "interestRate": { "type": "number" },
+            "repaymentSchedule": { "type": "string", "enum": ["lump_sum", "installments"] },
+            "dueDate": { "type": "string", "format": "date-time" }
+          }
+        },
+        "status": { "type": "string", "enum": ["draft", "sent", "signed", "void"] },
+        "docuSignEnvelopeId": { "type": "string" },
+        "pdfUrl": { "type": "string", "format": "uri" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["advanceId", "dealId", "borrowerName", "amount", "status"]
+    },
+    "PurchaseOrder": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PurchaseOrder",
+      "type": "object",
+      "description": "Represents a purchase order created from an expense sheet.",
+      "properties": {
+        "leadId": {
+          "type": "string",
+          "description": "The ID of the associated seller or buyer lead."
+        },
+        "expenseId": {
+          "type": "string",
+          "description": "The ID of the original expense sheet."
+        },
+        "poNumber": {
+          "type": "string",
+          "description": "A unique identifier for the purchase order."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "submitted", "approved", "paid", "void"],
+          "description": "The current status of the purchase order."
+        },
+        "items": {
+          "type": "array",
+          "description": "A list of items included in the purchase order.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": { "type": "string" },
+              "quantity": { "type": "number" },
+              "unitPrice": { "type": "number" },
+              "total": { "type": "number" }
+            },
+            "required": ["description", "quantity", "unitPrice", "total"]
+          }
+        },
+        "subtotal": { "type": "number" },
+        "tax": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "poNumber",
+        "status",
+        "items",
+        "totalAmount"
+      ]
+    },
+    "ContractTemplate": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContractTemplate",
+      "type": "object",
+      "description": "Represents a reusable contract template.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the contract template."
+        },
+        "content": {
+          "type": "string",
+          "description": "The full text or markup of the contract template."
+        }
+      },
+      "required": ["title", "content"]
+    },
+     "Appointment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Appointment",
+      "type": "object",
+      "description": "Represents a scheduled event or appointment.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The main title or subject of the appointment."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the appointment."
+        },
+        "startTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The start time of the appointment in ISO 8601 format."
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The end time of the appointment in ISO 8601 format."
+        },
+        "relatedLeadId": {
+          "type": "string",
+          "description": "The ID of the associated seller or buyer lead."
+        },
+        "leadType": {
+          "type": "string",
+          "enum": ["seller", "buyer"],
+          "description": "Specifies whether the related lead is a seller or a buyer."
+        },
+        "location": {
+          "type": "string",
+          "description": "The physical location or address of the appointment."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "completed", "canceled"],
+          "description": "The current status of the appointment."
+        }
+      },
+      "required": ["title", "startTime", "endTime"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/crm_users/{userId}",
+        "definition": {
+          "entityName": "CrmUser",
+          "schema": {
+            "$ref": "#/backend/entities/CrmUser"
+          },
+          "description": "Stores user profiles and roles. Path-based ownership is used for private user data. The 'userId' param is the Firebase Auth UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/sellerLeads/{leadId}",
+        "definition": {
+          "entityName": "SellerLead",
+          "schema": {
+            "$ref": "#/backend/entities/sellerLead"
+          },
+          "description": "Stores seller lead information.",
+          "params": [
+            {
+              "name": "leadId",
+              "description": "Unique identifier for the seller lead."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/buyers/{buyerId}",
+        "definition": {
+          "entityName": "Buyer",
+          "schema": {
+            "$ref": "#/backend/entities/Buyer"
+          },
+          "description": "Stores buyer lead information.",
+          "params": [
+            {
+              "name": "buyerId",
+              "description": "Unique identifier for the buyer lead."
+            }
+          ]
+        }
+      },
+       {
+        "path": "/appointments/{appointmentId}",
+        "definition": {
+          "entityName": "Appointment",
+          "schema": {
+            "$ref": "#/backend/entities/Appointment"
+          },
+          "description": "Stores all scheduled appointments.",
+          "params": [
+            {
+              "name": "appointmentId",
+              "description": "Unique identifier for the appointment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "admin_role",
+          "schema": {
+            "$ref": "#/backend/entities/CrmUser"
+          },
+          "description": "Indicates admin role. Existence of document grants admin access. Fields in the document are not relevant for security.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Firebase Auth UID of the admin user."
+            }
+          ]
+        }
+      },
+       {
+        "path": "/expenses/{expenseId}",
+        "definition": {
+          "entityName": "Expense",
+          "schema": {
+            "$ref": "#/backend/entities/Expense"
+          },
+          "description": "Stores expense tracking information.",
+          "params": [
+            {
+              "name": "expenseId",
+              "description": "Unique identifier for the expense sheet."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/purchaseOrders/{poId}",
+        "definition": {
+          "entityName": "PurchaseOrder",
+          "schema": {
+            "$ref": "#/backend/entities/PurchaseOrder"
+          },
+          "description": "Stores purchase order information.",
+          "params": [
+            {
+              "name": "poId",
+              "description": "Unique identifier for the purchase order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/personal_advances/{advanceId}",
+        "definition": {
+          "entityName": "PersonalAdvance",
+          "schema": { "$ref": "#/backend/entities/PersonalAdvance" },
+          "description": "Tracks personal funds advanced for a deal."
+        }
+      },
+      {
+        "path": "/repayments/{repaymentId}",
+        "definition": {
+          "entityName": "Repayment",
+          "schema": { "$ref": "#/backend/entities/Repayment" },
+          "description": "Records a repayment made against a personal advance."
+        }
+      },
+      {
+        "path": "/promissory_notes/{noteId}",
+        "definition": {
+          "entityName": "PromissoryNote",
+          "schema": { "$ref": "#/backend/entities/PromissoryNote" },
+          "description": "Represents a digital promissory note for a personal advance."
+        }
+      },
+      {
+        "path": "/contract_templates/{templateId}",
+        "definition": {
+          "entityName": "ContractTemplate",
+          "schema": {
+            "$ref": "#/backend/entities/ContractTemplate"
+          },
+          "description": "Stores reusable contract templates.",
+          "params": [
+            {
+              "name": "templateId",
+              "description": "Unique identifier for the contract template."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
