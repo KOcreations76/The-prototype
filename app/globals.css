@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 222 100% 95%;
+    --foreground: 224 24% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 24% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 24% 15%;
+
+    --primary: 224 100% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 80% 90%;
+    --secondary-foreground: 224 24% 15%;
+
+    --muted: 222 80% 90%;
+    --muted-foreground: 224 20% 45%;
+
+    --accent: 34 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 222 60% 88%;
+    --input: 222 60% 88%;
+    --ring: 224 100% 58%;
+
+    --chart-1: 224 100% 58%;
+    --chart-2: 34 100% 50%;
+    --chart-3: 173 58% 39%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 224 30% 12%;
+    --sidebar-foreground: 222 50% 90%;
+    --sidebar-primary: 224 100% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 25% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 224 20% 20%;
+    --sidebar-ring: 224 100% 58%;
+  }
+
+  .dark {
+    --background: 224 20% 10%;
+    --foreground: 222 50% 90%;
+
+    --card: 224 20% 15%;
+    --card-foreground: 222 50% 90%;
+
+    --popover: 224 20% 10%;
+    --popover-foreground: 222 50% 90%;
+
+    --primary: 224 100% 65%;
+    --primary-foreground: 224 20% 10%;
+
+    --secondary: 224 20% 20%;
+    --secondary-foreground: 222 50% 90%;
+
+    --muted: 224 20% 20%;
+    --muted-foreground: 222 40% 60%;
+
+    --accent: 34 100% 55%;
+    --accent-foreground: 224 20% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 224 20% 25%;
+    --input: 224 20% 25%;
+    --ring: 224 100% 65%;
+
+    --chart-1: 224 100% 65%;
+    --chart-2: 34 100% 55%;
+    --chart-3: 173 50% 50%;
+    --chart-4: 43 70% 60%;
+    --chart-5: 27 80% 60%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
