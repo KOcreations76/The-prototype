@@ -1,0 +1,11 @@
+{
+  "name": "chatgpt-firebase",
+  "version": "1.0.0",
+  "description": "ChatGPT Firebase Project",
+  "scripts": {
+    "export-template": "node scripts/export-template.js"
+  },
+  "devDependencies": {
+    "archiver": "^6.0.1"
+  }
+}

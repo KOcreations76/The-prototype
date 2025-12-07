@@ -69,3 +69,13 @@ node_modules/
 .dataconnect
 functions/.env
 functions/.env
+
+# Exports folder
+exports/
+*.zip
+
+# Large log files
+firebase-debug.log
+
+# Ensure node_modules is excluded
+node_modules/
